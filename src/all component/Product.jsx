@@ -3,9 +3,8 @@ import React, { useState, useEffect, useContext } from 'react';
 import Navbar from './Navbar.jsx';
 import moment from 'moment';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { AppContext } from './Contextapi.jsx';
-
-
+import { AppContext } from './Contextapi.jsx'
+import './Product.css'
 
 const Main = () => {
   const [data, setData] = useState([]);
@@ -197,9 +196,9 @@ navigate('/Additems')
         
     
 
-      <div onClick={()=>{setismenu(false)}} className="flex absolute top-[10%] flex-wrap gap-7 min-h-screen w-full bg-slate-200 p-4">
+      <div onClick={()=>{setismenu(false)}} className="  flex absolute top-[10%] flex-wrap gap-7 min-h-screen w-full bg-slate-200 p-4">
         {sortproduct.map((v,i) => (
-          <div key={v.productId} className="w-[300px] h-72 bg-white text-black p-4 rounded-lg shadow-md font-serif relative">
+          <div key={v.productId} className="container w-[300px] h-72 bg-white text-black p-4 rounded-lg shadow-md font-serif relative">
             <NavLink to={`/pr/${v.productId}`}>
             <p><strong>Name:</strong> {v.productName}</p>
             <p><strong>SKU:</strong> {v.sku}</p>

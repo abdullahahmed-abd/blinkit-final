@@ -85,13 +85,15 @@ const Discount = () => {
         }
 
     }
-    let dlt = (id) => {
+    let handleDelete = (id) => {
+        console.log(id);
+        
         axios.delete(`https://9341-2405-201-3037-e814-34ec-3713-6be8-8c8a.ngrok-free.app/discount/delete/${id}`).then(() => {
             getdata()
             reset()
         })
     }
-    let edt = (v) => {
+    let handleEdit = (v) => {
         console.log(v)
         console.log(v.discountId)
         setupdateId(v.discountId)
@@ -161,7 +163,7 @@ const Discount = () => {
                                     <CiEdit />
                                 </button>
                                 <button
-                                    onClick={() => handleDelete(v.productVariantId)}
+                                    onClick={() => handleDelete(v.discountId)}
                                     className="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700"
                                 >
                                     <MdDelete />

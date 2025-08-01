@@ -21,7 +21,7 @@ const ADDCART = () => {
   const [onlineAmount, setOnlineAmount] = useState('');
   const [orderDate, setOrderDate] = useState('');
   const [dis, setDis] = useState('');
-  const [tax, setTax] = useState('19%');
+  const [tax, setTax] = useState('18%');
   const [status, setStatus] = useState('PENDING');
   const [update, setUpdate] = useState('');
   const [inventory, setInventory] = useState([]);
@@ -64,7 +64,7 @@ const ADDCART = () => {
 
       if (activeDiscount) {
         setDis(activeDiscount.waiverMode === 'PERCENT'
-      
+          
           ?` ${activeDiscount.discountValue}%`
           : `${activeDiscount.discountValue}`);
       } else {
@@ -95,7 +95,6 @@ const ADDCART = () => {
       toast.error('Stock not available');
       return;
     }
-
     setCartItems(prev => [...prev, {
       productVariantId: selectedVariant.value,
       productName: selectedProduct.label,
@@ -170,7 +169,7 @@ const ADDCART = () => {
         setNo('');
         setStatus('PENDING');
         setDis('');
-        setTax('19%');
+        setTax('18%');
         setTotalAmount(0);
         setPayment('CASH');
         setCashAmount('');
@@ -252,6 +251,7 @@ const ADDCART = () => {
               <option value="COMPLETED">Completed</option>
             </select>
             <input value={dis} onChange={e => setDis(e.target.value)} placeholder="Discount" className="border p-2 rounded" />
+
             <input value={tax} onChange={e => setTax(e.target.value)} placeholder="Tax" className="border p-2 rounded" />
             <input value={totalAmount} readOnly className="border p-2 rounded bg-gray-100" placeholder="Total Amount" />
             <select value={payment} onChange={e => setPayment(e.target.value)} className="border p-2 rounded" required>
@@ -283,4 +283,4 @@ const ADDCART = () => {
   );
 };
 
-export default ADDCART;
+export default ADDCART;

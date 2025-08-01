@@ -89,6 +89,7 @@ const Order = () => {
                 />
                 {order.status}
               </p>
+              <p>discount:{order.discount}</p>
               <p><span className="font-medium">💵 Total Amount:</span> ₹{order.totalAmount}</p>
               <p><span className="font-medium">💳 Payment Mode:</span> {order.paymentMode}</p>
             </div>
